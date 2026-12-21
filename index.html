@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#000000" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Camera PvP" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <title>Camera PvP</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Câmera + sobreposição (sempre ao fundo) -->
+  <video id="video" playsinline muted autoplay></video>
+  <canvas id="overlay"></canvas>
+
+  <!-- Tela: entrar -->
+  <section id="screen-join" class="screen active">
+    <div class="panel">
+      <h1>CAMERA <span>PvP</span></h1>
+      <p class="sub">Aponte a mira para o adversário e atire.</p>
+      <input id="name" maxlength="16" placeholder="Seu nome" autocomplete="off" />
+      <button id="btn-online-host" class="btn primary">CRIAR PARTIDA</button>
+      <div class="or">ou entre com o código de quem criou</div>
+      <input id="room-code" maxlength="6" placeholder="CÓDIGO (ex: K7QF)" autocomplete="off"
+             autocapitalize="characters" spellcheck="false" />
+      <button id="btn-online-join" class="btn">ENTRAR NA PARTIDA</button>
+
+      <!-- Aberto pelo servidor do PC -->
+      <button id="btn-join" class="btn alt" hidden>ENTRAR NO SERVIDOR DO PC</button>
+
+      <!-- Só no app Android: rede local sem internet -->
+      <details id="native-join" hidden>
+        <summary>Sem internet? Jogar por IP (Wi‑Fi local)</summary>
+        <button id="btn-host" class="btn alt">CRIAR PARTIDA LOCAL</button>
+        <input id="host-ip" placeholder="IP do host (ex: 192.168.0.12)" inputmode="decimal" autocomplete="off" />
+        <button id="btn-connect" class="btn alt">ENTRAR POR IP</button>
+      </details>
+      <p id="join-msg" class="msg"></p>
+    </div>
+  </section>
+
+  <!-- Tela: sala de espera -->
+  <section id="screen-lobby" class="screen">
+    <div class="panel">
+      <h2>Sala</h2>
+      <div id="host-info" hidden>
+        <div class="small-label" id="host-info-label"></div>
+        <div id="host-ip-show"></div>
+        <button id="btn-share" class="btn alt" hidden>COMPARTILHAR LINK</button>
+      </div>
+      <ul id="lobby-players"></ul>
+      <p id="model-status" class="msg">Carregando detector...</p>
+      <button id="btn-ready" class="btn primary" disabled>PRONTO</button>
+      <p class="hint">Cabeça 35 · Tronco 20 · Braços/pernas 12</p>
+    </div>
+  </section>
+
+  <!-- Tela: jogo (HUD) -->
+  <section id="screen-game" class="screen">
+    <div class="hud-top">
+      <div class="hp me">
+        <div class="hp-name" id="me-name">Você</div>
+        <div class="hp-bar"><div class="hp-fill" id="me-hp"></div></div>
+        <div class="hp-num" id="me-hp-num">100</div>
+      </div>
+      <div class="hp enemy">
+        <div class="hp-name" id="enemy-name">Adversário</div>
+        <div class="hp-bar"><div class="hp-fill" id="enemy-hp"></div></div>
+        <div class="hp-num" id="enemy-hp-num">100</div>
+      </div>
+    </div>
+
+    <div id="crosshair">
+      <div class="ch-dot"></div>
+      <div class="ch-line t"></div><div class="ch-line b"></div>
+      <div class="ch-line l"></div><div class="ch-line r"></div>
+    </div>
+    <div id="aim-label"></div>
+    <div id="fx-layer"></div>
+    <div id="damage-vignette"></div>
+    <div id="muzzle"></div>
+
+    <div class="hud-bottom">
+      <button id="btn-reload" class="round small">
+        <span id="ammo">10</span><small>/10</small>
+        <em>RECARREGAR</em>
+      </button>
+      <button id="btn-fire" class="round big">ATIRAR</button>
+    </div>
+  </section>
+
+  <!-- Overlays -->
+  <div id="countdown" class="overlay"></div>
+  <div id="gameover" class="overlay">
+    <div class="panel">
+      <h2 id="go-title"></h2>
+      <p id="go-sub"></p>
+      <button id="btn-rematch" class="btn primary">REVANCHE</button>
+    </div>
+  </div>
+  <div id="toast"></div>
+
+  <script src="vendor/capacitor.js"></script>
+  <script src="vendor/peerjs.min.js"></script>
+  <script type="module" src="game.js"></script>
+</body>
+</html>

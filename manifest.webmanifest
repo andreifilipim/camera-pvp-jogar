@@ -1,0 +1,10 @@
+{
+  "name": "Camera PvP",
+  "short_name": "Camera PvP",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "portrait",
+  "background_color": "#000000",
+  "theme_color": "#000000"
+}
